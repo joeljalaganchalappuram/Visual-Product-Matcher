@@ -61,7 +61,7 @@ class IndexStore:
         self.embeddings = tensor
 
     def _build_embeddings_from_products(self) -> None:
-        model, preprocess, device = get_clip()
+        model, preprocess, _tokenizer, device = get_clip()
         vecs: List[torch.Tensor] = []
         id_to_index: Dict[str, int] = {}
         for idx, p in enumerate(self.products):
