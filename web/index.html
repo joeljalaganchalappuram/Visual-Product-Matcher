@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Visual Product Matcher</title>
+    <meta name="description" content="Upload an image or paste a URL to find visually similar products." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🛍️</text></svg>">
+    <!-- Tailwind via CDN for quick scaffolding -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- TensorFlow.js and MobileNet -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <header class="sticky top-0 z-10 bg-white shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <h1 class="text-xl font-semibold">Visual Product Matcher</h1>
+        <a href="https://www.tensorflow.org/js/models" target="_blank" class="text-sm text-blue-600 hover:underline">Powered by TF.js MobileNet</a>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6">
+      <section class="grid gap-6 md:grid-cols-3">
+        <div class="md:col-span-1 space-y-4">
+          <div class="bg-white rounded-lg shadow p-4">
+            <h2 class="font-medium mb-3">1) Query Image</h2>
+            <div class="space-y-3">
+              <label class="block">
+                <span class="text-sm">Upload a file</span>
+                <input id="file-input" type="file" accept="image/*" class="mt-1 block w-full text-sm" />
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="url-input" type="url" placeholder="Or paste image URL" class="flex-1 rounded border px-3 py-2 text-sm" />
+                <button id="load-url" class="rounded bg-gray-800 text-white text-sm px-3 py-2 hover:bg-gray-700">Load</button>
+              </div>
+              <div id="preview-wrap" class="border rounded overflow-hidden bg-gray-100 aspect-square flex items-center justify-center">
+                <img id="preview" alt="Preview" class="max-h-full max-w-full hidden" />
+                <span id="preview-placeholder" class="text-sm text-gray-500">No image selected</span>
+              </div>
+              <button id="find-similar" class="w-full rounded bg-blue-600 text-white px-4 py-2 text-sm font-medium hover:bg-blue-500 disabled:opacity-50" disabled>
+                Find Similar
+              </button>
+              <p id="status" class="text-xs text-gray-600"></p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-4">
+            <h2 class="font-medium mb-3">2) Filters</h2>
+            <div class="space-y-3">
+              <label class="block text-sm">Category
+                <select id="filter-category" class="mt-1 w-full rounded border px-3 py-2 text-sm">
+                  <option value="">All</option>
+                </select>
+              </label>
+              <label class="block text-sm">Min score
+                <input id="filter-minscore" type="range" min="0" max="100" value="0" class="w-full" />
+                <span class="text-xs text-gray-600">>= <span id="minscore-label">0.00</span></span>
+              </label>
+              <label class="block text-sm">Top N
+                <input id="filter-topn" type="number" min="1" max="50" value="12" class="mt-1 w-full rounded border px-3 py-2 text-sm" />
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-4">
+            <h2 class="font-medium mb-2">About</h2>
+            <p class="text-sm text-gray-700">This demo computes embeddings in-browser using MobileNet and compares against a small gallery. First load may take a few seconds.</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 space-y-4">
+          <div class="bg-white rounded-lg shadow p-4">
+            <h2 class="font-medium mb-3">Gallery</h2>
+            <p class="text-sm text-gray-600 mb-3">Embeddings built on first load. Filter by category to narrow results.</p>
+            <div id="gallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow p-4">
+            <h2 class="font-medium mb-3">Similar Results</h2>
+            <div id="results" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <div class="border rounded overflow-hidden hover:shadow transition bg-white">
+        <div class="aspect-square bg-gray-100 overflow-hidden">
+          <img class="w-full h-full object-cover" />
+        </div>
+        <div class="p-2 space-y-1">
+          <div class="text-sm font-medium name line-clamp-2"></div>
+          <div class="text-xs text-gray-600 category"></div>
+          <div class="text-xs text-blue-700 font-medium score hidden"></div>
+        </div>
+      </div>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "u001",
+    "name": "Red Dress",
+    "category": "dress",
+    "url": "https://images.unsplash.com/photo-1520975922251-79a66b6b84ec?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u002",
+    "name": "Blue Denim Jacket",
+    "category": "jacket",
+    "url": "https://images.unsplash.com/photo-1520975730467-2d1b3e3f0f5e?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u003",
+    "name": "White Sneakers",
+    "category": "shoes",
+    "url": "https://images.unsplash.com/photo-1528701800489-20be3c2ea6d6?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u004",
+    "name": "Black T-Shirt",
+    "category": "top",
+    "url": "https://images.unsplash.com/photo-1520975693419-c4d8b71f6817?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u005",
+    "name": "Green Hoodie",
+    "category": "hoodie",
+    "url": "https://images.unsplash.com/photo-1542060748-10c28b62716b?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u006",
+    "name": "Striped Shirt",
+    "category": "top",
+    "url": "https://images.unsplash.com/photo-1521579971123-1192931a1452?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u007",
+    "name": "Beige Handbag",
+    "category": "bag",
+    "url": "https://images.unsplash.com/photo-1542834281-1c682c8e4c3b?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u008",
+    "name": "Blue Jeans",
+    "category": "bottom",
+    "url": "https://images.unsplash.com/photo-1495121553079-4c61bcce1892?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u009",
+    "name": "Brown Boots",
+    "category": "shoes",
+    "url": "https://images.unsplash.com/photo-1475179593777-1a93c6f84b14?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u010",
+    "name": "Yellow Summer Dress",
+    "category": "dress",
+    "url": "https://images.unsplash.com/photo-1520975692483-f1f6ea5b63cf?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u011",
+    "name": "Gray Sweatpants",
+    "category": "bottom",
+    "url": "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=640&auto=format&fit=crop"
+  },
+  {
+    "id": "u012",
+    "name": "Classic White Tee",
+    "category": "top",
+    "url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=640&auto=format&fit=crop"
+  }
+]

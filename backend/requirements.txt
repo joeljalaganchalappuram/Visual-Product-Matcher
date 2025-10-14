@@ -1,0 +1,9 @@
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+python-multipart==0.0.9
+numpy==1.26.4
+torch==2.2.2
+Pillow==10.3.0
+requests==2.32.3
+open_clip_torch==2.24.0

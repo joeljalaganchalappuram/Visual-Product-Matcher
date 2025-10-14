@@ -1,0 +1,30 @@
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# MacOS
+.DS_Store
+
+# App data (reproducible from dataset/build)
+backend/data/embeddings.npy
+backend/static/images/
+
+# Local datasets and large assets
+fashion-dataset/
+
+# Logs
+*.log
+
+# Coverage / reports
+coverage/
+
+# Misc
+*.swp
+*.swo
