@@ -41,11 +41,7 @@ http://localhost:5173/
 Note: Opening `index.html` directly from the filesystem may fail due to CORS when fetching `sample-index.json` or loading TF.js assets; use a local server as above.
 
 ## Deploy (Free Hosting on Netlify)
-- Option A (drag‑and‑drop):
-  - Build step not required. Drag the `web/` folder onto https://app.netlify.com/drop to deploy.
-- Option B (CLI):
-  - Install CLI: `npm i -g netlify-cli`
-  - `netlify deploy --prod --dir=web`
+- Live link :- https://visual-prouct-matcher.netlify.app/
 
 `netlify.toml` already sets `publish = "web"`.
 
