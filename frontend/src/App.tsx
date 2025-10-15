@@ -13,7 +13,7 @@ type Product = {
   score?: number
 }
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_BASE || '' })
+const api = axios.create({ baseURL: import.meta.env.VITE_API_BASE || 'https://backend-l7r4.onrender.com' })
 
 export default function App() {
   const [file, setFile] = useState<File | null>(null)
