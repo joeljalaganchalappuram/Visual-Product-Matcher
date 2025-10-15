@@ -1,58 +1,120 @@
 # Visual Product Matcher
 
-A lightweight, client‑only demo that computes image embeddings in the browser (TF.js MobileNet) and returns visually similar products with filtering, scores, and metadata.
+Production‑ready visual similarity search for fashion products.
 
-## Core Features
-- **Image upload or URL**: Choose a file or paste an image URL.
-- **Display uploaded image**: Preview shown in the left panel.
-- **Visually similar results**: Cosine similarity over MobileNet embeddings.
-- **Filtering**: Category, minimum score, and Top‑N controls.
-- **Metadata**: Name, category shown for each result.
-- **Responsive + error handling**: TailwindCSS layout and user feedback.
-- **Free hosting**: Ready for Netlify static hosting.
+- **Live site**: https://visual-prouct-matcher.netlify.app/
+- **Backend**: FastAPI + CLIP on Render (example: `https://backend-l7r4.onrender.com`)
+- **Frontend**: React + Vite + Tailwind
 
-## Project Structure
-- **`web/index.html`**: UI scaffold with Tailwind, TF.js, MobileNet.
-- **`web/app.js`**: Client logic (embedding, search, filters, UI wiring).
-- **`web/sample-index.json`**: Small gallery (public image URLs) for the demo.
-- **`netlify.toml`**: Netlify config to publish the `web/` folder.
+## Features
+- **Upload image or paste URL** to search visually similar products
+- **Filters**: category, min similarity threshold, Top‑N limit, brand/gender refinement
+- **Scores**: cosine similarity shown per result
+- **Responsive UI** with motion and toasts
 
-## Short Approach Summary
-- **Embeddings**: Use TF.js MobileNet `infer(..., { embedding: true })` to compute a vector per image.
-- **Index**: Build vectors for a small gallery defined in `web/sample-index.json` on first load.
-- **Similarity**: Cosine similarity between the query vector and gallery vectors.
-- **Filtering**: Apply category + score threshold + Top‑N after scoring.
-- **Client‑only**: No backend; works entirely in the browser.
+## Architecture
+- `backend/` – FastAPI service
+  - Endpoints: `GET /health`, `GET /api/categories`, `POST /api/search`, `POST /api/search-url`
+  - Uses OpenCLIP (ViT‑B/32) to embed queries and a prebuilt index to search
+  - Serves static images from `/static` (if bundled) and can mount a local dataset at `/dataset` for local dev
+- `frontend/` – Vite React SPA
+  - Axios client base URL from `VITE_API_BASE` or defaults to deployed backend
+  - Vite dev server with proxy (to `http://localhost:8000` for local backend)
+- `backend/data/` – prebuilt index files: `products.json`, `embeddings.npy`, `id_to_index.json`
 
-## Run Locally
-1. Ensure you have Python 3 installed.
-2. Start a static server from the project root:
+## Repository structure
+- `backend/app/main.py` – API and startup hooks
+- `backend/app/index_store.py` – loads index and searches
+- `backend/app/clip_model.py` – CLIP model helpers
+- `backend/scripts/build_index.py` – build index from a dataset
+- `frontend/` – React app; `src/App.tsx` is the main UI
+- `fashion-dataset/` – local dataset used for index building (not used in production unless bundled)
+
+## Local development
+
+### 1) Backend (FastAPI)
+Requirements: Python 3.11, virtualenv
 
 ```bash
-python3 -m http.server --directory web 5173
+# From repo root
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r backend/requirements.txt
+
+# Build a small index from the local dataset (optional; needed for local images)
+python backend/scripts/build_index.py \
+  --dataset-root fashion-dataset \
+  --limit 150 \
+  --out-dir backend/data \
+  --static-dir backend/static/images
+
+# Start backend on 8000
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+# Health check: http://127.0.0.1:8000/health
 ```
 
-3. Open the app at:
+### 2) Frontend (Vite + React)
+
+```bash
+# In frontend/
+npm install
+npm run dev
+# Open http://localhost:5174
+```
+
+By default, Vite proxies `/api` to `http://localhost:8000` (see `frontend/vite.config.ts`).
+If your backend runs elsewhere, set an env var:
+
+```bash
+# In frontend/
+VITE_API_BASE=http://127.0.0.1:8001 npm run dev
+```
+
+## Production deployment
+
+### Backend (Render)
+- Root Directory: `backend/`
+- runtime: pin Python via `backend/runtime.txt` (e.g., `3.11.9`)
+- Build Command: `pip install --upgrade pip && pip install -r requirements.txt`
+- Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+
+Images in `products.json` should be one of:
+- `/static/images/...` if you bundled images into the repo (recommended)
+- Public HTTPS URLs (CDN/object storage)
+
+To bundle images, (re)build the index without `--link-dataset` and commit `backend/static/images/`.
+
+### Frontend (Netlify)
+- Deploy the `frontend/` as a Vite app or any static host
+- The app uses `VITE_API_BASE` when provided; otherwise defaults to the deployed backend URL set in `frontend/src/App.tsx`
+- Live: https://visual-prouct-matcher.netlify.app/
+
+## API
 
 ```
-http://localhost:5173/
+GET  /health
+GET  /api/categories
+POST /api/search      (multipart/form-data: file; query: topN, minScore, category)
+POST /api/search-url  (json: { image_url }; query: topN, minScore, category)
 ```
 
-Note: Opening `index.html` directly from the filesystem may fail due to CORS when fetching `sample-index.json` or loading TF.js assets; use a local server as above.
+Response item:
 
-## Deploy (Free Hosting on Netlify)
-- Live link :- https://visual-prouct-matcher.netlify.app/
+```json
+{
+  "id": "string",
+  "name": "string",
+  "category": "string",
+  "image_url": "string",
+  "price": 0,
+  "brand": "string",
+  "score": 0.85
+}
+```
 
-`netlify.toml` already sets `publish = "web"`.
+## Troubleshooting
+- **ECONNREFUSED in Vite**: backend not running or wrong port; start FastAPI on 8000 or set `VITE_API_BASE`.
+- **ModuleNotFoundError: app**: run Uvicorn from repo root with `backend.app.main:app` or from `backend/` with `app.main:app`.
+- **Broken images on Render**: ensure `image_url` points to `/static/images/...` (bundled) or public HTTPS URLs.
+- **Render build errors (Pillow/torch)**: pin Python 3.11 via `backend/runtime.txt`.
 
-## Using Your Local Dataset
-- This demo ships with a small gallery (`web/sample-index.json`). To use your dataset:
-  - Ensure images have public URLs accessible by browsers (CORS‑enabled). If your images are local files, host them (e.g., Netlify Large Media, Cloud Storage, or an object store with public read).
-  - Generate a JSON index with fields: `id`, `name`, `category`, `url`.
-  - Replace `web/sample-index.json` or load multiple JSONs and merge.
-- For larger datasets, precompute embeddings offline and ship them as a binary/JSON file to avoid client‑side compute time. If you want, I can add a small index‑builder script next.
-
-## Notes & Limits
-- MobileNet is fast and small but not fashion‑specialized; accuracy is for demo purposes.
-- First load downloads TF.js + model; subsequent loads are faster due to caching.
-- Embedding a big gallery in browser can be slow; consider precomputing or batching.
