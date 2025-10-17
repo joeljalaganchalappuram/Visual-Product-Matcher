@@ -3,7 +3,7 @@
 Production‑ready visual similarity search for fashion products.
 
 - **Live site**: https://visual-prouct-matcher.netlify.app/
-- **Backend**: FastAPI + CLIP on Render (example: `https://backend-l7r4.onrender.com`)
+- **Backend**: FastAPI + CLIP on AWS http://visual-product-matcher-env.eba-2mfu4xpm.eu-north-1.elasticbeanstalk.com/health
 - **Frontend**: React + Vite + Tailwind
 
 ## Features
